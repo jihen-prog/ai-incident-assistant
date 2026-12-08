@@ -43,3 +43,24 @@ def test_analyze_incident_returns_pending_status():
     result = analyze_incident(request)
 
     assert result["status"] == "analysis_pending"
+
+
+def test_analyze_incident_includes_log_statistics():
+    """Verify the service includes severity statistics."""
+    request = IncidentRequest(
+        service_name="payment-service",
+        logs=[
+            "ERROR: Database connection timeout",
+            "WARN: Connection pool exhausted",
+            "INFO: Retrying connection",
+        ],
+    )
+
+    result = analyze_incident(request)
+
+    assert result["log_statistics"] == {
+        "total": 3,
+        "errors": 1,
+        "warnings": 1,
+        "info": 1,
+    }

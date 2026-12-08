@@ -2,24 +2,28 @@
 """Business logic for incident investigation."""
 
 from app.schemas.incident_schema import IncidentRequest
+from app.analyzers.log_analyzer import analyze_logs
 
 
 def analyze_incident(request: IncidentRequest) -> dict:
     """Process an incident investigation request.
 
-    This initial implementation confirms receipt of the logs.
-    Future versions will analyze logs and generate AI-assisted
-    incident investigation reports.
+    Analyze application logs and return preliminary
+    incident statistics.
 
     Args:
-        request: Validated incident information.
+        request: Validated incident information containing
+            the service name and application logs.
 
     Returns:
-        dict: Preliminary incident analysis results.
+        dict: Incident information and log severity statistics.
     """
+    log_statistics = analyze_logs(request.logs)
+
     return {
         "service": request.service_name,
-        "total_logs": len(request.logs),
+        "total_logs": log_statistics["total"],
+        "log_statistics": log_statistics,
         "status": "analysis_pending",
-        "message": "Incident received successfully",
+        "message": "Incident logs analyzed successfully",
     }
