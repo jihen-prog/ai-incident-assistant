@@ -20,7 +20,7 @@ def test_health_check():
 def test_application_metadata():
     """Verify that the application metadata is configured."""
     assert app.title == "AI Incident Investigation Assistant"
-    assert app.version == "0.1.0"
+    assert app.version == "0.2.0"
 
 
 

@@ -1,0 +1,9 @@
+{
+  "service_name": "payment-service",
+  "logs": [
+    "2026-12-08T10:42:15Z ERROR Database connection timeout",
+    "{\"level\":\"WARN\",\"message\":\"Connection pool exhausted\"}",
+    "ERROR: Payment processing failed",
+    "INFO: Retrying connection"
+  ]
+}

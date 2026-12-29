@@ -23,3 +23,9 @@ htmlcov/
 # IDE
 .vscode/
 .idea/
+
+# Build artifacts and local evaluation results
+dist/
+build/
+*.egg-info/
+coverage.xml
