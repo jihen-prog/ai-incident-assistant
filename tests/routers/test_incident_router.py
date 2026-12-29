@@ -26,7 +26,7 @@ def test_analyze_incident_success():
     data = response.json()
     assert data["service"] == "payment-service"
     assert data["total_logs"] == 2
-    assert data["status"] == "analysis_pending"
+    assert data["status"] == "completed"
 
 
 def test_analyze_incident_empty_logs():
@@ -78,4 +78,26 @@ def test_analyze_incident_returns_log_statistics():
         "errors": 2,
         "warnings": 1,
         "info": 1,
+        "debug": 0,
+        "unknown": 0,
     }
+
+
+def test_openapi_contains_typed_response():
+    """Document the response contract in Swagger/OpenAPI."""
+    result = client.get("/openapi.json").json()
+    schema = result["paths"]["/incidents/analyze"]["post"]["responses"]["200"]["content"]["application/json"]["schema"]
+    assert schema["$ref"].endswith("/IncidentResponse")
+
+
+def test_full_report_is_traceable():
+    """Validate response provenance, evidence, sources, and status."""
+    response = client.post("/incidents/analyze", json={
+        "service_name": "payment-service", "logs": ["ERROR: Database connection timeout", "WARN: Connection pool exhausted"]
+    })
+    assert response.status_code == 200
+    report = response.json()
+    assert report["mode"] == "demo"
+    assert report["retrieval_mode"] == "lexical"
+    assert report["diagnosis"]["evidence_ids"]
+    assert set(report["diagnosis"]["runbook_ids"]) <= {source["id"] for source in report["sources"]}

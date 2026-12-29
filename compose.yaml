@@ -1,0 +1,20 @@
+services:
+  incident-assistant:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ANALYSIS_MODE: ${ANALYSIS_MODE:-demo}
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-lexical}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      API_KEY: ${API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      PROVIDER_TIMEOUT: ${PROVIDER_TIMEOUT:-20}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-1200}
+      REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-15}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
